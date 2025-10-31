@@ -10,7 +10,20 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit some common Lineage stuff.
+TARGET_DISABLE_EPPE := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+
+# Blur
+TARGET_ENABLE_BLUR := true
+
+# Axion
+AXION_CAMERA_REAR_INFO := 48,8,2,2
+AXION_CAMERA_FRONT_INFO := 20
+AXION_MAINTAINER := Shahin_Sharkar
+AXION_PROCESSOR := Snapdragon_860
+PERF_GOV_SUPPORTED := true
+PERF_DEFAULT_GOV := schedutil
+PERF_ANIM_OVERRIDE := true
 
 # Inherit from vayu device
 $(call inherit-product, device/xiaomi/vayu/device.mk)
